@@ -2,7 +2,7 @@
 (() => {
 /* ================= math display: a small LaTeX → HTML renderer ================= */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const SYM = { pi: 'π', theta: 'θ', circ: '°', degree: '°', cdot: '·', times: '×', pm: '±', le: '≤', ge: '≥', ne: '≠', to: '→', Rightarrow: '⇒', checkmark: '✓', infty: '∞', alpha: 'α', beta: 'β', quad: '\u2003', ',': '\u2009', ';': '\u2005', '!': '', ' ': ' ', triangle: '△', lt: '<', gt: '>', approx: '≈', ldots: '…', dots: '…' };
+const SYM = { pi: 'π', theta: 'θ', circ: '°', degree: '°', cdot: '·', times: '×', pm: '±', le: '≤', ge: '≥', ne: '≠', to: '→', Rightarrow: '⇒', checkmark: '✓', infty: '∞', alpha: 'α', beta: 'β', quad: '\u2003', ',': '\u2009', ';': '\u2005', '!': '', ' ': ' ', triangle: '△', lt: '<', gt: '>', approx: '≈', ldots: '…', dots: '…', cup: '∪', cap: '∩', nearrow: '↗', searrow: '↘' };
 const FN = ['sin', 'cos', 'tan', 'csc', 'sec', 'cot', 'arcsin', 'arccos', 'arctan', 'arcsec', 'arccsc', 'arccot', 'Arcsin', 'Arccos', 'Arctan'];
 function tex(s) {
   let i = 0, out = '';
@@ -26,7 +26,7 @@ function tex(s) {
     } else if (c === '^') { i++; out += `<sup>${grp()}</sup>`; }
     else if (c === '_') { i++; out += `<sub>${grp()}</sub>`; }
     else if (c === '{' || c === '}') { i++; }
-    else if (/[a-zA-Z]/.test(c)) { out += `<i>${c}</i>`; i++; }
+    else if (/[a-zA-Z]/.test(c)) { const w = /^[a-zA-Z]+/.exec(s.slice(i))[0]; i += w.length; out += w.length > 2 ? `<span class="tx">${w}</span>` : [...w].map(ch => `<i>${ch}</i>`).join(''); }
     else if (c === '-') { out += i === 0 || /[({=,]/.test(s[i - 1]) ? '−' : '<span class="op">−</span>'; i++; }
     else if (c === '+' || c === '=' || c === '<' || c === '>') { out += `<span class="op">${esc(c)}</span>`; i++; }
     else if (c === ' ') { i++; }
